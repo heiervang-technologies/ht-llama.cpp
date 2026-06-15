@@ -118,6 +118,12 @@ def test_router_unload_model():
     assert unload_res.body.get("success") is True
     _wait_for_model_status(model_id, {"unloaded"})
 
+    second = server.make_request("POST", "/models/unload", data={"model": model_id})
+    assert second.status_code == 200
+    assert second.body == {"success": True, "already_unloaded": True}
+    unknown = server.make_request("POST", "/models/unload", data={"model": "non-existent/model"})
+    assert unknown.status_code == 400
+
 
 def test_router_unload_model_wait():
     global server

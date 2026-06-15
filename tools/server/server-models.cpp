@@ -2822,7 +2822,7 @@ void server_models_routes::init_routes() {
             return res;
         }
         if (!model->is_running() && model->status != SERVER_MODEL_STATUS_DOWNLOADING) {
-            res_err(res, format_error_response("model is not running", ERROR_TYPE_INVALID_REQUEST));
+            res_ok(res, {{"success", true}, {"already_unloaded", true}});
             return res;
         }
         models.unload(model->name);
