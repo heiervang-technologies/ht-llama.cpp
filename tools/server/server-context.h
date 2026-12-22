@@ -55,6 +55,16 @@ struct server_context_meta {
     enum llama_vocab_type model_vocab_type;
     int32_t model_vocab_n_tokens;
     int32_t model_n_ctx_train;
+    int32_t model_n_layer;
+    int32_t model_n_head;
+    int32_t model_n_head_kv;
+    int32_t model_n_embd_k_gqa;
+    int32_t model_n_embd_v_gqa;
+    int32_t model_n_swa;
+    int32_t model_n_swa_layers;
+    std::string model_swa_type;
+    std::string model_cache_type_k;
+    std::string model_cache_type_v;
     int32_t model_n_embd_inp;
     uint64_t model_n_params;
     uint64_t model_size;

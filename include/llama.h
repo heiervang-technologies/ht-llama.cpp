@@ -619,6 +619,10 @@ extern "C" {
     LLAMA_API int32_t llama_model_n_layer_swa  (const struct llama_model * model);
     LLAMA_API int32_t llama_model_n_head       (const struct llama_model * model);
     LLAMA_API int32_t llama_model_n_head_kv    (const struct llama_model * model);
+    // First-layer dimensions, as for llama_model_n_head_kv. May vary by layer.
+    LLAMA_API int32_t llama_model_n_embd_k_gqa(const struct llama_model * model);
+    LLAMA_API int32_t llama_model_n_embd_v_gqa(const struct llama_model * model);
+    LLAMA_API const char * llama_model_swa_type_name(const struct llama_model * model);
     LLAMA_API int32_t llama_model_n_swa        (const struct llama_model * model);
 
     // Get the model's RoPE frequency scaling factor
